@@ -147,7 +147,7 @@ const BOOK = [
 function openingName(sanMoves) { const prefix=sanMoves.join(" ");let found=null;for(const [line,name] of BOOK){if(prefix.startsWith(line)&&(!found||line.length>found.line.length))found={line,name};}return found?.name||"افتتاحية غير محددة"; }
 function isBookMove(sanMoves) { const prefix=sanMoves.join(" ");return BOOK.some(([line])=>prefix===line||line.startsWith(prefix))&&sanMoves.length<=10; }
 function pieceValue(piece){return ({p:1,n:3,b:3,r:5,q:9,k:0})[piece]||0;}
-function classifyMove({move,best,after,before,lossCp,lossEp,bestCp,playedCp,sanMoves,index,priorAnalysis}) {
+function classifyMove({move,best,after,before,afterPosition,lossCp,lossEp,bestCp,playedCp,sanMoves,index,priorAnalysis}) {
   const uci=move.from+move.to+(move.promotion||"");const isBest=best.bestmove===uci;
   const second=best.lines?.[1];const secondCp=second?.scoreCp??best.lines?.[0]?.scoreCp??0;
   const bestGap=Math.abs(expectedPoints(best.lines?.[0]?.scoreCp??0)-expectedPoints(secondCp));
