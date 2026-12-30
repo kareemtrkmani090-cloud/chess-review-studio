@@ -1,3 +1,5 @@
+import { Chess } from "chess.js";
+import { StockfishEngine } from "./engine.js";
 import "./style.css";
 
 const $ = (s) => document.querySelector(s);
